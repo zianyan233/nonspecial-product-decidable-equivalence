@@ -3,7 +3,9 @@ message: "If you use this research note, please cite it as follows."
 title: "A non-special product rule with decidable equivalence"
 type: software
 authors:
-  - name: "Lane 19 research note"
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
 version: "1.0.0"
 date-released: 2026-12-15
 license: MIT

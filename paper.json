@@ -1,0 +1,24 @@
+{
+  "title": "A non-special product rule with decidable equivalence",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-15",
+  "status": "preprint",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "abstract": "A legal non-special derivative rule in Clemente’s term grammar defines a product that multiplies the empty coefficient and squares the left coefficient at each nonempty word. Its finite series strictly contain the rational series, while equivalence of finite-variable automata remains decidable by a polynomial-ideal algorithm.",
+  "problemSources": [
+    {
+      "label": "LICS 2026 · Lorenzo Clemente, §6, first non-special product challenge",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol380-lics2026/LIPIcs.LICS.2026.29/LIPIcs.LICS.2026.29.pdf#page=20"
+    }
+  ],
+  "verification": "Lean 4.33.1 checks the algebraic semantics, the finite ideal certificate and the strict inclusion; the executable Gröbner procedure is not extracted from Lean.",
+  "aiDisclosure": "AI tools assisted research, writing, formalization and independent internal checks; this was not external peer review."
+}

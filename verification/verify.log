@@ -1,4 +1,4 @@
-Python 3.15.2, SymPy 1.14.0, exact QQ
+Python 3.12.16, SymPy 1.14.0, exact QQ
 Square witness log2 coefficients: [1, 2, 4, 8, 16, 32, 64, 128]
 Literal term derivatives agree with vector semantics on 127 binary words.
 Right operand ignored after epsilon; epsilon difference correctly rejected.

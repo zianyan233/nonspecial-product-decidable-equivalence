@@ -1,13 +1,16 @@
-import Mathlib.RingTheory.Polynomial.Basic
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.Algebra.MvPolynomial.Eval
-import Mathlib.Data.Rat.Lemmas
-import Mathlib.Algebra.Order.Archimedean.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
+module
+public import Mathlib.RingTheory.Polynomial.Basic
+public import Mathlib.RingTheory.PrincipalIdealDomain
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.Data.Rat.Lemmas
+public import Mathlib.Algebra.Order.Archimedean.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Linarith
 
-namespace Lane19
+@[expose] public section
+
+namespace NonSpecialProduct
 
 abbrev Series (σ : Type) := List σ → ℚ
 
@@ -120,9 +123,9 @@ theorem square_semantics (w : List σ) :
   exact square_vector w
 
 end Machine
-end Lane19
+end NonSpecialProduct
 
-namespace Lane19
+namespace NonSpecialProduct
 
 section Certificates
 
@@ -224,9 +227,9 @@ theorem equiv_certificate [Finite ι] (A : Machine σ ι) (t s : Term ι) :
     | append_singleton w a _ => exact (bridge w a).mp ((certificate_spec ..).mpr (HC a) w)
 
 end Machine
-end Lane19
+end NonSpecialProduct
 
-namespace Lane19
+namespace NonSpecialProduct
 
 inductive Lin (ι : Type)
   | var : ι → Lin ι
@@ -372,4 +375,4 @@ theorem strict_expressiveness (a : σ) :
     rw [hh, ← ih]
     simp only [List.length_cons, ← pow_mul, pow_succ (2 : ℕ) w.length]
 
-end Lane19
+end NonSpecialProduct

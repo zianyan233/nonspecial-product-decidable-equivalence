@@ -1,4 +1,5 @@
 \documentclass[11pt]{article}
+\usepackage{lmodern}
 \usepackage[letterpaper,margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
@@ -10,7 +11,7 @@
 \newcommand{\Ev}{\mathsf E}
 \newcommand{\Nv}{\mathsf N}
 \title{A non-special product rule with decidable equivalence}
-\author{Lane 19 research note}
+\author{Yuanhongde Wang\\{\small\href{https://orcid.org/0009-0002-0915-1481}{ORCID: 0009-0002-0915-1481}}}
 \date{15 December 2026}
 \begin{document}
 \maketitle
@@ -61,8 +62,8 @@ rule. For longer $w$ it is $f(aw)^2$ by induction on length. Conversely,
 the displayed formula satisfies both equations. The commutativity
 equation in Definition~17 of~\cite{clemente} would identify the two
 polynomials $\dot x^2$ and $\dot y^2$, which differ at
-$(\dot x,\dot y)=(1,0)$. Equivalently, on a one-letter word the constant
-series $1$ and $0$ do not commute under~\eqref{eq:star}. Thus $P$ is
+$(\dot x,\dot y)=(1,0)$. Equivalently, the series with all coefficients equal to one and the zero series
+do not commute at a one-letter word under~\eqref{eq:star}. Thus $P$ is
 non-special.
 
 \section{Proper containment of rational series}
@@ -155,10 +156,13 @@ certificate equivalence, the reduction from the literal automaton
 semantics, and strict expressiveness. The executable algorithm uses
 Gr\"obner bases; its implementation is not extracted from Lean.
 The deterministic Python replay tests it over exact rationals against a
-separate literal term evaluator.
+separate literal term evaluator. Lean 4.33.1 and Mathlib report only
+standard axioms for the twelve checked declarations. AI tools assisted
+the research, drafting, formalization, and independent internal review.
+The internal review was not external peer review.
 
 \paragraph{Relation to Hadamard products.}
-The independent referee observed a second route. Write $\odot$ for
+An independent internal proof check noted a second route. Write $\odot$ for
 coefficientwise multiplication and $e$ for the series supported at
 $\eps$ with $e(\eps)=1$. Then
 \[
