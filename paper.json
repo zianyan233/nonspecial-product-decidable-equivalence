@@ -20,5 +20,7 @@
     }
   ],
   "verification": "Lean 4.33.1 checks the algebraic semantics, the finite ideal certificate and the strict inclusion; the executable Gröbner procedure is not extracted from Lean.",
-  "aiDisclosure": "AI tools assisted research, writing, formalization and independent internal checks; this was not external peer review."
+  "aiDisclosure": "AI tools assisted research, writing, formalization and independent internal checks; this was not external peer review.",
+  "doi": "10.5281/zenodo.25222442",
+  "zenodoDoi": "10.5281/zenodo.25222442"
 }
