@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this research note, please cite it as follows."
+title: "A non-special product rule with decidable equivalence"
+type: software
+authors:
+  - name: "Lane 19 research note"
+version: "1.0.0"
+date-released: 2026-12-15
+license: MIT
+references:
+  - type: conference-paper
+    title: "Commutative Algebras of Series"
+    authors:
+      - family-names: Clemente
+        given-names: Lorenzo
+    year: 2026
+    doi: 10.4230/LIPIcs.LICS.2026.29

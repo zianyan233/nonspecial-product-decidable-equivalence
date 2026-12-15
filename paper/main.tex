@@ -1,0 +1,188 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\delta}
+\newcommand{\Ev}{\mathsf E}
+\newcommand{\Nv}{\mathsf N}
+\title{A non-special product rule with decidable equivalence}
+\author{Lane 19 research note}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer the first non-special equivalence question in Section~6 of
+Lorenzo Clemente's \emph{Commutative Algebras of Series} (LICS 2026).
+The rule $P=\dot x\star\dot x$ belongs to Clemente's term grammar but its
+series product is not commutative. It recognises all rational series
+and also the series with coefficient $2^{2^{|w|}}$ at word $w$.
+Equivalence is decidable: separate the empty coefficient, then reduce
+the remaining equations to vanishing of a polynomial on finitely many
+orbits of polynomial maps. We give an exact algorithm and a Lean
+formalisation of the core statements.
+\end{abstract}
+
+\section{Question and answer}
+The selected question is the first existence challenge in
+Clemente~\cite[\S6, p.~29:20]{clemente}: whether there is a non-special
+rule strictly extending rational-series expressiveness while retaining
+decidable equivalence. It is not the adjacent undecidability question.
+Coefficients are rational, the alphabet is finite, and automata have
+finitely many variables.
+
+\begin{theorem}
+The product rule $P(x,\dot x,y,\dot y)=\dot x\star\dot x$ is non-special.
+For every nonempty finite alphabet its $P$-finite series properly contain
+the rational series. Equivalence of finite-variable $P$-automata over
+every finite alphabet (including the empty one) is decidable.
+\end{theorem}
+
+A series is a function $f:\Sigma^*\to\Q$. Its left derivative is
+$(\dd_a f)(w)=f(aw)$. A $P$-product has the prescribed constant
+coefficient $(f\star g)(\eps)=f(\eps)g(\eps)$ and must satisfy
+$\dd_a(f\star g)=P(f,\dd_a f,g,\dd_a g)$, interpreted in the same
+series operations. The grammar permits product terms over the four
+formal variables, without requiring every variable to occur.
+For our choice these equations uniquely give
+\begin{equation}\label{eq:star}
+(f\star g)(w)=
+\begin{cases}
+  f(\eps)g(\eps), & w=\eps,\\
+  f(w)^2, & w\ne\eps.
+\end{cases}
+\end{equation}
+Indeed, the coefficient at $aw$ is the coefficient at $w$ of
+$\dd_a f\star\dd_a f$. For $w=\eps$ this is $f(a)^2$ by the constant
+rule. For longer $w$ it is $f(aw)^2$ by induction on length. Conversely,
+the displayed formula satisfies both equations. The commutativity
+equation in Definition~17 of~\cite{clemente} would identify the two
+polynomials $\dot x^2$ and $\dot y^2$, which differ at
+$(\dot x,\dot y)=(1,0)$. Equivalently, on a one-letter word the constant
+series $1$ and $0$ do not commute under~\eqref{eq:star}. Thus $P$ is
+non-special.
+
+\section{Proper containment of rational series}
+We use the source's definition of $P$-finiteness in \S4(B): finitely
+many generators whose derivatives belong to the term algebra they
+generate. By its Lemma~15, these are precisely the series recognised
+by finite-variable $P$-automata. Rational series have a finite
+linear representation, or equivalently a finite system of linear
+derivative expressions (\cite[\S3]{clemente}). All linear terms
+are legal $P$-terms and their evaluation is unchanged, giving inclusion.
+
+For strictness, use a single variable $x$, output $F(x)=2$, and
+transition $\Delta_a x=x\star x$ for every $a\in\Sigma$. Write $f$
+for its recognised series. The coinductive equations, or the homomorphism
+lemma of~\cite[Lemma~14]{clemente}, give $f(\eps)=2$ and
+$f(aw)=f(w)^2$, even for $w=\eps$. Consequently $f(w)=2^{2^{|w|}}$.
+Fix $a\in\Sigma$. If $f$ were rational its restriction to $a^n$ would
+be expressible as $u M^n v$ for a fixed finite rational matrix $M$ and
+vectors $u,v$. In the induced maximum-row-sum norm,
+$|uM^nv|\le \|u\|_1\|v\|_\infty \max(1,\|M\|_\infty)^n$.
+This grows at most exponentially; $2^{2^n}$ exceeds every such envelope
+since $2^n/n\to\infty$. This proves strictness for every nonempty
+alphabet. If $\Sigma$ is empty there is only one coefficient, and
+strictness is impossible for any product rule.
+
+\section{A terminating exact algorithm}
+Two machines over the same alphabet may be joined by disjointly
+renaming their variables and retaining their outputs and transitions
+within each component. The two original initial variables (or arbitrary
+initial terms, which this argument also handles) are $s,t$ of the
+joined machine. Let $X$ be its finite variable set and write
+$z(w)=([\![x]\!](w))_{x\in X}$. We work in $R=\Q[X]$.
+
+Define two translations from terms to $R$, $\Ev$ and $\Nv$.
+Both send a variable to itself and respect zero, rational scaling and
+addition. Their product clauses are
+\[
+\Ev(u\star v)=\Ev(u)\Ev(v),\qquad
+\Nv(u\star v)=\Nv(u)^2.
+\]
+At the empty word a term $u$ evaluates as $\Ev(u)(z(\eps))$, with
+$z(\eps)=F$; at a nonempty word it evaluates as $\Nv(u)(z(w))$.
+For completeness, the structural extension of a transition satisfies
+$\widetilde\Delta_a(u\star v)
+  =\widetilde\Delta_a u\star\widetilde\Delta_a u$.
+Thus, evaluating the extended term at a suffix gives its left term's
+coefficient squared whether the suffix is empty (the two arguments
+coincide) or nonempty. Induction on terms and words now proves the
+two translations directly from the automaton equations.
+
+For every $a$, form the polynomial map $T_a: \Q^X\to\Q^X$ with
+component $(T_a)_x=\Nv(\Delta_a x)$. Form the singleton seeds
+$z(b)_x=\Ev(\Delta_b x)(F)$, for all $b\in\Sigma$. These are not in
+general $T_b(F)$. For example, a transition $u\star v$ with outputs
+$2,3$ has singleton coefficient $6$, not $4$. The recursion
+$z(aw)=T_a(z(w))$ is valid only for nonempty $w$.
+
+Check $\Ev(s)(F)=\Ev(t)(F)$ first. If there are no letters this decides
+equivalence. Otherwise let $p=\Nv(s)-\Nv(t)$. We must check that $p$
+vanishes on every point $T_{a_1}\circ\cdots\circ T_{a_k}(z(b))$,
+including $k=0$, for every seed $z(b)$. This order is important on a
+multiletter alphabet. Let $S_a(q)=q\circ T_a$, a ring endomorphism.
+The desired orbit functions are all finite iterates of the $S_a$
+applied to $p$.
+
+Starting with $I_0=\langle p\rangle$, compute a Gr\"obner basis
+$G_j$ of $I_j$ over $\Q$ and set
+\[
+ I_{j+1}=I_j+\big\langle S_a(g): a\in\Sigma,\; g\in G_j\big\rangle.
+\]
+Decide equality $I_{j+1}=I_j$ by reducing every new generator by
+$G_j$. Gr\"obner bases and membership are effective for a finite
+polynomial ring over $\Q$. By the Hilbert basis theorem the ascending
+chain stabilises. The resulting ideal is exactly the ideal generated by
+the orbit functions: it contains $p$ and is closed under all $S_a$,
+since substitutions preserve sums and products; conversely the
+orbit-generated ideal has these properties, so contains every $I_j$.
+For each seed the evaluation map is a ring homomorphism, and the orbit
+functions all vanish there if and only if all elements of the final
+basis vanish. This is a finite exact check. Together with the empty
+coefficient test, it decides the equivalence problem.
+
+\paragraph{Certificate and formalisation.}
+For any seed $z$, a positive certificate consists of a finite list
+$G\subset R$ with $p\in\langle G\rangle$, $g(z)=0$ for every
+$g\in G$, and $S_a(g)\in\langle G\rangle$ for every $a,g$. Soundness
+follows from closure and evaluation; completeness follows by finite
+generation of the orbit ideal. The bundled Lean proof checks this
+certificate equivalence, the reduction from the literal automaton
+semantics, and strict expressiveness. The executable algorithm uses
+Gr\"obner bases; its implementation is not extracted from Lean.
+The deterministic Python replay tests it over exact rationals against a
+separate literal term evaluator.
+
+\paragraph{Relation to Hadamard products.}
+The independent referee observed a second route. Write $\odot$ for
+coefficientwise multiplication and $e$ for the series supported at
+$\eps$ with $e(\eps)=1$. Then
+\[
+f\star g=f\odot f+f(\eps)(g(\eps)-f(\eps))e.
+\]
+Also $h\star h=h\odot h$, so polarization recovers $\odot$ from $\star$.
+Adjoining $e$ (all derivatives are zero) therefore lets any finite
+derivative presentation under $\star$ be translated to a Hadamard
+presentation; polarization gives the reverse. The scalar corrections are
+effective because the empty coefficients of all terms are evaluated
+directly from $F$. Thus the two finite-series classes coincide, and
+decidability also follows from established Hadamard equivalence
+algorithms~\cite{bd}. The question requires strictness over rational
+series, not over Hadamard-finite series.
+
+\begin{thebibliography}{9}
+\bibitem{clemente}
+Lorenzo Clemente. \emph{Commutative Algebras of Series}.
+LICS 2026, LIPIcs 380, 29:1--29:23.
+\href{https://doi.org/10.4230/LIPIcs.LICS.2026.29}{doi:10.4230/LIPIcs.LICS.2026.29}.
+\bibitem{bd}
+Michael Benedikt, Timothy Duff, Aditya Sharad, and James Worrell.
+\emph{Polynomial Automata: Zeroness and Applications}.
+LICS 2017, pp.~1--12.
+\href{https://doi.org/10.1109/LICS.2017.8005101}{doi:10.1109/LICS.2017.8005101}.
+\end{thebibliography}
+\end{document}
